@@ -16,7 +16,6 @@ The most basic continuous delivery pipeline will have, at minimum, three stages 
 
 `pipeline {`
     `agent any`
-
     `stages {`
 		   `stage('Preparation') { // for display purposes`
 		      `// Get some code from a GitHub repository`
@@ -34,26 +33,21 @@ The most basic continuous delivery pipeline will have, at minimum, three stages 
 		      `archive 'dist/*.jar'`
 		   `}`
     `}`
-
     `post {`
         `always  {`
             `echo "Build completed. currentBuild.result = ${currentBuild.result}"`
         `}`
-
         `changed {`
             `echo 'Build result changed'`
-
             `script {`
                 `if(currentBuild.result == 'SUCCESS') {`
                     `echo 'Build has changed to SUCCESS status'`
                 `}`
             `}`
         `}`
-
         `failure {`
             `echo 'Build failed'`
         `}`
-
         `success {`
             `echo 'Build was a success'`
         `}`
@@ -62,4 +56,3 @@ The most basic continuous delivery pipeline will have, at minimum, three stages 
         `}`
     `}`
 `}`
-
